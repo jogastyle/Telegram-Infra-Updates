@@ -13,8 +13,10 @@ def home():
     return "Bot is alive and running!"
 
 def run_web():
-    web_app.run(host='0.0.0.0', port=8080)
-
+    # Render jo PORT dega, wahi use karega. Local test ke liye 8080 default hai.
+    port = int(os.environ.get("PORT", 8080))
+    web_app.run(host='0.0.0.0', port=port)
+    
 def keep_alive():
     t = Thread(target=run_web)
     t.start()
