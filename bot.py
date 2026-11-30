@@ -1,6 +1,24 @@
 import os, logging
 from dotenv import load_dotenv
-load_dotenv()   # ⬅️ yahi .env load karta hai
+load_dotenv() 
+
+# --- Keep Alive Web Server (Render ke liye zaroori) ---
+from flask import Flask
+from threading import Thread
+
+web_app = Flask('')
+
+@web_app.route('/')
+def home():
+    return "Bot is alive and running!"
+
+def run_web():
+    web_app.run(host='0.0.0.0', port=8080)
+
+def keep_alive():
+    t = Thread(target=run_web)
+    t.start()
+# ------------------------------------------------------
 
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
@@ -14,8 +32,6 @@ ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "").split(",") if x.str
 
 def _admin(update):
     return update.effective_user.id in ADMIN_IDS
-
-# ... (neeche ka poora code waise hi rahega, kuch nahi badalna)
 
 async def _need_admin(update):
     if not _admin(update):
@@ -185,6 +201,8 @@ async def handle_doc(update, ctx):
         if os.path.exists(local): os.remove(local)
 
 def main():
+    keep_alive() # <--- Yeh Render ke liye zaroori hai
+    
     app = Application.builder().token(BOT_TOKEN).build()
     for h, f in [
         ("start", start), ("help", help_cmd),
