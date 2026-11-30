@@ -148,7 +148,7 @@ async def handle_doc(update, ctx):
             return await update.message.reply_text(f"❌ Missing columns: {missing}\nDetected: {det}")
 
         reg = registry.load()
-        res = build_alerts(rows, reg, check_time)
+        res = build_alerts(rows, reg, check_time, det)
         cut = cutoff_time(reg["config"])
         sent = failed = 0
 
@@ -185,7 +185,7 @@ async def handle_doc(update, ctx):
         if res["vacant"]:
             lines = ["⚠️ Vacant TSM positions:"]
             for r in res["vacant"]:
-                lines.append(f"  • {r['tsm']} / {r['distributor']} / {r['dp'] or '-'} / {r['ao'] or '-'} / active: {r['active_time']} / {r['achievement']}/{r['target']}")
+                lines.append(f"  • {r['tsm']} / {r['distributor']} / {r['profile_name']} ({r['profile_tag']}) / active: {r['active_time']} / {r['achievement']}/{r['target']}")
             await _safe_send(ctx.bot, update.effective_chat.id, "\n".join(lines))
 
         # Admin: unknown TSMs
