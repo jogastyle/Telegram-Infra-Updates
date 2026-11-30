@@ -1,0 +1,5 @@
+.env
+registry.json
+temp_*
+__pycache__/
+*.pyc
