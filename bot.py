@@ -9,8 +9,8 @@ from excel_parser import parse_excel, parse_time
 from alerts import build_alerts, tsm_message, zsm_summary, broadcast_message, cutoff_time
 
 logging.basicConfig(level=logging.INFO)
-BOT_TOKEN = os.environ["8453195345:AAENwtUgfHAsEdTM_samxQxDBufAtWvpNPo"]
-ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "@AkashV47").split(",") if x.strip()]
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+ADMIN_IDS = [int(x) for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()]
 
 def _admin(update):
     return update.effective_user.id in ADMIN_IDS
